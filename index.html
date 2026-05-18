@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>⚡ StudyQuest 3-2-1 ⚡</title>
+    <!-- Tailwind CSS for structural layout -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <style>
+        /* Custom Vibrant Anime/Cartoon Theme */
+        :root {
+            --primary-red: #D2042D;
+            --sky-blue: #00BFFF;
+            --deep-blue: #1E40AF;
+            --vibrant-green: #10B981;
+            --bright-yellow: #FBBF24;
+            --bg-white: #FFFFFF;
+        }
+
+        body {
+            font-family: 'Comic Sans MS', 'Chalkboard SE', cursive, sans-serif;
+            background-color: #F3F4F6;
+            background-image: radial-gradient(#e5e7eb 15%, transparent 15%);
+            background-size: 20px 20px;
+        }
+
+        /* Manga/Comic Style Borders */
+        .anime-card {
+            border: 4px solid #000000;
+            box-shadow: 8px 8px 0px #000000;
+            transition: all 0.2s ease;
+        }
+
+        .anime-card:active {
+            transform: translate(4px, 4px);
+            box-shadow: 4px 4px 0px #000000;
+        }
+
+        .anime-btn {
+            border: 3px solid #000000;
+            box-shadow: 4px 4px 0px #000000;
+            transition: all 0.1s ease;
+        }
+
+        .anime-btn:hover {
+            transform: scale(1.05);
+        }
+
+        .anime-btn:active {
+            transform: translate(2px, 2px);
+            box-shadow: 2px 2px 0px #000000;
+        }
+
+        /* Dopamine Pop Animation Particles */
+        .particle {
+            position: absolute;
+            pointer-events: none;
+            animation: popOut 0.6s ease-out forwards;
+        }
+
+        @keyframes popOut {
+            0% { transform: translate(-50%, -50%) scale(0); opacity: 1; }
+            100% { transform: translate(var(--tw-mx), var(--tw-my)) scale(1.5); opacity: 0; }
+        }
+
+        /* Screen Shake for Big Achievements */
+        @keyframes shake {
+            0%, 100% { transform: translate(0, 0); }
+            20%, 60% { transform: translate(-10px, 0); }
+            40%, 80% { transform: translate(10px, 0); }
+        }
+        .shake { animation: shake 0.4s ease-in-out; }
+
+        /* Smooth Level Up Text */
+        .level-up-text {
+            animation: floatUp 1.5s ease-out forwards;
+        }
+        @keyframes floatUp {
+            0% { transform: translateY(20px); opacity: 0; }
+            20% { opacity: 1; }
+            100% { transform: translateY(-80px); opacity: 0; }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col items-center p-4 relative overflow-x-hidden">
+
+    <!-- Header sparks -->
+    <header class="text-center my-6">
+        <h1 class="text-4xl md:text-6xl font-black italic tracking-wider text-black uppercase">
+            <span class="text-[var(--primary-red)]">Study</span><span class="text-[var(--sky-blue)]">Quest</span> 3-2-1
+        </h1>
+        <p class="text-sm font-bold text-gray-600 mt-2">Level up your brain cells!</p>
+    </header>
+
+    <!-- MAIN STUDY HUB -->
+    <main id="app-container" class="w-full max-w-2xl bg-white anime-card rounded-2xl p-6 md:p-8 relative min-h-[400px] flex flex-col justify-between">
+        
+        <!-- STEP 0: TOPIC INPUT SCREEN -->
+        <div id="screen-input" class="space-y-6 context-screen">
+            <div class="text-center">
+                <span class="bg-[var(--bright-yellow)] text-black font-black px-4 py-1 rounded-full border-2 border-black text-sm">MISSION START</span>
+                <h2 class="text-2xl font-black mt-3">What concept are we conquering today?</h2>
+            </div>
+            <div class="space-y-2">
+                <input type="text" id="topic-input" placeholder="e.g., Photosynthesis, Photosynthesis, JavaScript Loops..." 
+                       class="w-full p-4 border-4 border-black rounded-xl font-bold text-lg focus:outline-none focus:ring-4 focus:ring-[var(--sky-blue)] bg-yellow-50">
+            </div>
+            <button onclick="startQuest()" class="w-full anime-btn bg-[var(--vibrant-green)] text-white font-black text-xl py-4 rounded-xl cursor-pointer uppercase tracking-wide">
+                Initialize Study Mode! 🚀
+            </button>
+        </div>
+
+        <!-- STEP 1-6: ACTIVE STUDY STEP SCREEN (HIDDEN INITIALLY) -->
+        <div id="screen-active-step" class="hidden space-y-6 context-screen text-center flex-1 flex flex-col justify-between">
+            <div>
+                <!-- Progress Tracker dots -->
+                <div class="flex justify-center gap-2 mb-4" id="progress-dots">
+                    <!-- Dynamic dots inserted here -->
+                </div>
+                <h3 id="current-topic-title" class="text-xl font-black text-gray-700 border-b-4 border-dashed border-gray-300 pb-2">TOPIC: Quantum Physics</h3>
+            </div>
+
+            <!-- HUGE FOCUS TEXT AREA -->
+            <div class="my-8 space-y-4">
+                <div id="step-badge" class="inline-block text-white font-black px-6 py-2 rounded-xl border-3 border-black text-lg uppercase tracking-widest transform -rotate-2">
+                    READING #1
+                </div>
+                <h2 id="step-instruction" class="text-3xl md:text-4xl font-black text-black pt-4">
+                    Read the material thoroughly.
+                </h2>
+                <p id="step-sub-instruction" class="text-gray-600 font-bold max-w-md mx-auto">
+                    No distractions. Just absorb the core concepts with your eyes.
+                </p>
+            </div>
+
+            <!-- ACTION ACTION BUTTON -->
+            <button onclick="advanceStep()" id="action-btn" class="w-full anime-btn bg-[var(--sky-blue)] text-black font-black text-2xl py-5 rounded-xl cursor-pointer uppercase tracking-wider">
+                DONE! NEXT STEP 🎉
+            </button>
+        </div>
+    </main>
+
+    <!-- REVISION SECTION (HIDDEN COLLAPSIBLE TAB) -->
+    <section class="w-full max-w-2xl mt-8">
+        <button onclick="toggleRevision()" class="w-full anime-btn bg-[var(--bright-yellow)] text-black font-black py-3 px-6 rounded-xl flex justify-between items-center cursor-pointer text-lg">
+            <span>🎒 HIDDEN REVISION VAULT (<span id="revision-count">0</span>)</span>
+            <span id="vault-arrow">▼ Expand</span>
+        </button>
+        
+        <div id="revision-vault" class="hidden mt-4 bg-white anime-card rounded-2xl p-6 space-y-4">
+            <p class="text-sm font-bold text-gray-500 italic">💡 Rules of the Vault: Do not look at notes. Look at the topic name and try to recall everything aloud from memory!</p>
+            <ul id="revision-list" class="space-y-3 max-h-60 overflow-y-auto pr-2">
+                <li class="text-gray-400 font-bold text-center py-4">No concepts mastered yet. Complete a session to send it here!</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- UI Overlay container for dopamine pops -->
+    <div id="animation-overlay" class="fixed inset-0 pointer-events-none z-50"></div>
+
+    <script>
+        // State management
+        let currentTopic = "";
+        let currentStepIndex = 0; // 0 to 5 (3 reads, 2 says, 1 write)
+        let masteredTopics = JSON.parse(localStorage.getItem('studyQuestVault')) || [];
+
+        // Steps Configuration
+        const steps = [
+            { title: "1st Reading 📖", desc: "Read through the entire concept to map it out in your head.", color: "#00BFFF" },
+            { title: "2nd Reading 📖📖", desc: "Read again! Focus on parts that felt a bit confusing the first time.", color: "#1E40AF", textColor: "#FFFFFF" },
+            { title: "3rd Reading 📖📖📖", desc: "Final fast scan. Highlight key definitions or trigger words.", color: "#3B82F6", textColor: "#FFFFFF" },
+            { title: "1st Loud Recall 🗣️", desc: "Close the book! Explain the concept out loud to an imaginary 5-year-old.", color: "#FBBF24" },
+            { title: "2nd Loud Recall 🗣️🗣️", desc: "Explain it out loud again, but much faster and smoother this time!", color: "#F59E0B" },
+            { title: "1 Bullet Note ✍️", desc: "Grab a sheet of paper and write down the absolute core essence in 1 summary/diagram.", color: "#D2042D", textColor: "#FFFFFF" }
+        ];
+
+        // Audio System (Using Web Audio API to generate synthetic chip-tune sounds)
+        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        function playSound(type) {
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+
+            if (type === 'step') {
+                // Short crisp retro ding
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(587.33, audioCtx.currentTime); // D5
+                osc.frequency.setValueAtTime(880, audioCtx.currentTime + 0.1); // A5
+                gain.gain.setValueAtTime(0.1, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.25);
+                osc.start();
+                osc.stop(audioCtx.currentTime + 0.25);
+            } else if (type === 'victory') {
+                // Classic level-up chime
+                const notes = [261.63, 329.63, 392.00, 523.25]; // C-E-G-C
+                notes.forEach((freq, index) => {
+                    const singleOsc = audioCtx.createOscillator();
+                    const singleGain = audioCtx.createGain();
+                    singleOsc.type = 'triangle';
+                    singleOsc.frequency.setValueAtTime(freq, audioCtx.currentTime + index * 0.1);
+                    singleGain.gain.setValueAtTime(0.1, audioCtx.currentTime + index * 0.1);
+                    singleGain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + index * 0.1 + 0.3);
+                    singleOsc.connect(singleGain);
+                    singleGain.connect(audioCtx.destination);
+                    singleOsc.start(audioCtx.currentTime + index * 0.1);
+                    singleOsc.stop(audioCtx.currentTime + index * 0.1 + 0.3);
+                });
+            }
+        }
+
+        // Initialize Revision List Display on load
+        updateRevisionUI();
+
+        // Step 0 -> Step 1 Transition
+        function startQuest() {
+            const input = document.getElementById('topic-input');
+            if (!input.value.trim()) {
+                input.classList.add('shake');
+                setTimeout(() => input.classList.remove('shake'), 400);
+                return;
+            }
+            currentTopic = input.value.trim();
+            currentStepIndex = 0;
+            
+            document.getElementById('screen-input').classList.add('hidden');
+            document.getElementById('screen-active-step').classList.remove('hidden');
+            document.getElementById('current-topic-title').innerText = `🎯 CRITICAL TARGET: ${currentTopic}`;
+            
+            setupDots();
+            renderStep();
+            playSound('step');
+        }
+
+        // Setup dots tracking
+        function setupDots() {
+            const container = document.getElementById('progress-dots');
+            container.innerHTML = '';
+            steps.forEach((_, idx) => {
+                const dot = document.createElement('div');
+                dot.className = `w-4 h-4 rounded-full border-2 border-black ${idx === 0 ? 'bg-[var(--primary-red)] scale-125' : 'bg-gray-200'}`;
+                dot.id = `dot-${idx}`;
+                container.appendChild(dot);
+            });
+        }
+
+        // Render data of the specific step
+        function renderStep() {
+            const stepData = steps[currentStepIndex];
+            const badge = document.getElementById('step-badge');
+            const instruction = document.getElementById('step-instruction');
+            const subInstruction = document.getElementById('step-sub-instruction');
+            const actionBtn = document.getElementById('action-btn');
+
+            badge.innerText = stepData.title;
+            badge.style.backgroundColor = stepData.color;
+            badge.style.color = stepData.textColor || '#000000';
+            
+            instruction.innerText = stepData.desc;
+            
+            // Customize Action Button text for last step
+            if(currentStepIndex === steps.length - 1) {
+                actionBtn.innerText = "💥 LOCK IT IN & FINISH! 💥";
+                actionBtn.style.backgroundColor = "var(--vibrant-green)";
+                actionBtn.style.color = "#ffffff";
+            } else {
+                actionBtn.innerText = "DONE! NEXT STEP 🎉";
+                actionBtn.style.backgroundColor = "var(--sky-blue)";
+                actionBtn.style.color = "#000000";
+            }
+
+            // Highlight progress dots
+            steps.forEach((_, idx) => {
+                const dot = document.getElementById(`dot-${idx}`);
+                if(dot) {
+                    if (idx === currentStepIndex) {
+                        dot.className = "w-4 h-4 rounded-full border-2 border-black bg-[var(--bright-yellow)] scale-125 transition-all duration-300";
+                    } else if (idx < currentStepIndex) {
+                        dot.className = "w-4 h-4 rounded-full border-2 border-black bg-[var(--vibrant-green)] opacity-60";
+                    } else {
+                        dot.className = "w-4 h-4 rounded-full border-2 border-black bg-gray-200";
+                    }
+                }
+            });
+        }
+
+        // Action button triggered
+        function advanceStep() {
+            // Trigger visual rewards
+            triggerBurstAnimation();
+            
+            if (currentStepIndex < steps.length - 1) {
+                currentStepIndex++;
+                playSound('step');
+                renderStep();
+            } else {
+                // Victory Condition Reached!
+                completeSession();
+            }
+        }
+
+        // Finale: Complete Session & Send to Revision
+        function completeSession() {
+            playSound('victory');
+            triggerEpicVictoryAnimation();
+
+            // Store topic inside storage array
+            masteredTopics.push({
+                id: Date.now(),
+                title: currentTopic,
+                timestamp: new Date().toLocaleDateString()
+            });
+            localStorage.setItem('studyQuestVault', JSON.stringify(masteredTopics));
+            updateRevisionUI();
+
+            // Shake app card for tactile feedback
+            const container = document.getElementById('app-container');
+            container.classList.add('shake');
+            setTimeout(() => container.classList.remove('shake'), 500);
+
+            // Reset back to main entry screen
+            document.getElementById('topic-input').value = "";
+            document.getElementById('screen-active-step').classList.add('hidden');
+            document.getElementById('screen-input').classList.remove('hidden');
+        }
+
+        // Toggle visibility of revision tab
+        function toggleRevision() {
+            const vault = document.getElementById('revision-vault');
+            const arrow = document.getElementById('vault-arrow');
+            if(vault.classList.contains('hidden')) {
+                vault.classList.remove('hidden');
+                arrow.innerText = "▲ Collapse";
+            } else {
+                vault.classList.add('hidden');
+                arrow.innerText = "▼ Expand";
+            }
+        }
+
+        // Update structural state of revision bank interface
+        function updateRevisionUI() {
+            const list = document.getElementById('revision-list');
+            const countBadge = document.getElementById('revision-count');
+            
+            countBadge.innerText = masteredTopics.length;
+
+            if(masteredTopics.length === 0) {
+                list.innerHTML = `<li class="text-gray-400 font-bold text-center py-4">No concepts mastered yet. Complete a session to send it here!</li>`;
+                return;
+            }
+
+            list.innerHTML = masteredTopics.map(item => `
+                <li class="flex justify-between items-center bg-gray-50 border-2 border-black p-3 rounded-xl shadow-[3px_3px_0px_#000000]">
+                    <div class="flex flex-col">
+                        <span class="font-black text-black text-lg">${item.title}</span>
+                        <span class="text-xs font-bold text-gray-500">Mastered on: ${item.timestamp}</span>
+                    </div>
+                    <button onclick="removeTopic(${item.id})" class="text-xs bg-[var(--primary-red)] text-white px-2 py-1 rounded border border-black font-bold cursor-pointer hover:bg-red-700">
+                        Forget 🗑️
+                    </button>
+                </li>
+            `).join('');
+        }
+
+        // Delete item from Vault
+        function removeTopic(id) {
+            masteredTopics = masteredTopics.filter(item => item.id !== id);
+            localStorage.setItem('studyQuestVault', JSON.stringify(masteredTopics));
+            updateRevisionUI();
+        }
+
+        /* HIGH DOPAMINE SPARKS ANIMATIONS */
+        function triggerBurstAnimation() {
+            const overlay = document.getElementById('animation-overlay');
+            const colors = ['#D2042D', '#00BFFF', '#FBBF24', '#10B981', '#FF00FF'];
+            
+            // Generate 25 colorful burst squares/circles around the center action button area
+            for (let i = 0; i < 25; i++) {
+                const particle = document.createElement('div');
+                particle.classList.add('particle');
+                
+                // Styling properties
+                const size = Math.floor(Math.random() * 16) + 8;
+                particle.style.width = `${size}px`;
+                particle.style.height = `${size}px`;
+                particle.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                particle.style.borderRadius = Math.random() > 0.5 ? '50%' : '3px';
+                particle.style.border = '2px solid #000';
+
+                // Random positional trajectories
+                const angle = Math.random() * Math.PI * 2;
+                const distance = Math.floor(Math.random() * 150) + 50;
+                const mx = `${Math.cos(angle) * distance}px`;
+                const my = `${Math.sin(angle) * distance}px`;
+                
+                particle.style.setProperty('--tw-mx', mx);
+                particle.style.setProperty('--tw-my', my);
+
+                // Spawn nearby the middle pointer frame
+                particle.style.left = `50%`;
+                particle.style.top = `60%`;
+
+                overlay.appendChild(particle);
+                setTimeout(() => particle.remove(), 600);
+            }
+        }
+
+        function triggerEpicVictoryAnimation() {
+            const overlay = document.getElementById('animation-overlay');
+            
+            // Pop floating anime banner words
+            const textPopup = document.createElement('div');
+            textPopup.className = "fixed inset-0 flex items-center justify-center pointer-events-none z-50";
+            textPopup.innerHTML = `
+                <div class="level-up-text font-black text-5xl md:text-7xl bg-[var(--bright-yellow)] text-black border-4 border-black px-8 py-4 rounded-2xl tracking-widest uppercase transform -rotate-3 shadow-[8px_8px_0px_#000]">
+                    ✨ CONCEPT SMASHED! ✨
+                </div>
+            `;
+            document.body.appendChild(textPopup);
+            setTimeout(() => textPopup.remove(), 1500);
+
+            // Confetti-style background fountain burst
+            for(let i=0; i<4; i++) {
+                setTimeout(triggerBurstAnimation, i * 200);
+            }
+        }
+    </script>
+</body>
+</html>
